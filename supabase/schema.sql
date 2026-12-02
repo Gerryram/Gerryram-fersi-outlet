@@ -189,6 +189,16 @@ drop policy if exists catalogo_publico on fersi_productos;
 create policy catalogo_publico on fersi_productos for select to anon using (activo);
 
 -- =====================================================================
--- IMPORTANTE: registra el correo de Fernanda como administradora
+-- IMPORTANTE: registra el correo de Fernanda como administradora (tabla fersi_admins)
 -- =====================================================================
 -- insert into fersi_admins (email) values ('fernanda@correo.com') on conflict do nothing;
+
+-- =====================================================================
+-- Permisos de la API (algunos proyectos no los otorgan automáticamente)
+-- =====================================================================
+grant select on fersi_productos to anon;
+grant select, insert, update, delete on fersi_admins, fersi_embajadoras, fersi_clientas, fersi_productos, fersi_ventas, fersi_cuotas, fersi_abonos, fersi_mensajes to authenticated, service_role;
+grant execute on function fersi_is_admin() to anon, authenticated, service_role;
+grant execute on function fersi_activar_venta(uuid, date) to authenticated, service_role;
+revoke execute on function fersi_activar_venta(uuid, date) from anon, public;
+grant execute on function fersi_quincena_siguiente(date) to authenticated, service_role;
