@@ -202,3 +202,10 @@ grant execute on function fersi_is_admin() to anon, authenticated, service_role;
 grant execute on function fersi_activar_venta(uuid, date) to authenticated, service_role;
 revoke execute on function fersi_activar_venta(uuid, date) from anon, public;
 grant execute on function fersi_quincena_siguiente(date) to authenticated, service_role;
+
+-- =====================================================================
+-- Fotos de productos (Storage). Público para lectura; sube el servidor.
+-- =====================================================================
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('fersi-productos', 'fersi-productos', true, 3000000, array['image/jpeg'])
+on conflict (id) do update set public = true, file_size_limit = 3000000, allowed_mime_types = array['image/jpeg'];

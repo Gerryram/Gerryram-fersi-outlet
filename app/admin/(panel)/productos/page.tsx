@@ -3,6 +3,7 @@ import type { Producto } from "@/lib/datos";
 import { pesos } from "@/lib/calculos";
 import { Aviso } from "@/components/Aviso";
 import { Boton } from "@/components/Boton";
+import { FotoProducto } from "@/components/FotoProducto";
 import { guardarProducto } from "../acciones";
 
 function Formulario({ p }: { p?: Producto }) {
@@ -37,9 +38,8 @@ function Formulario({ p }: { p?: Producto }) {
         <label className="etiqueta">Número de quincenas</label>
         <input name="num_pagos" type="number" min="1" max="12" defaultValue={p?.num_pagos ?? 4} className="campo" />
       </div>
-      <div>
-        <label className="etiqueta">URL de imagen</label>
-        <input name="imagen_url" type="url" defaultValue={p?.imagen_url ?? ""} className="campo" />
+      <div className="col-span-2">
+        <FotoProducto actual={p?.imagen_url} />
       </div>
       <label className="col-span-2 flex items-center gap-2 text-sm">
         <input type="checkbox" name="activo" defaultChecked={p ? p.activo : true} /> Visible en el catálogo

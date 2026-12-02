@@ -3,6 +3,7 @@ import { productosActivos } from "@/lib/datos";
 import { ProductoCard } from "@/components/ProductoCard";
 import { TIENDA, WHATSAPP_TIENDA, linkWhatsApp } from "@/lib/config";
 import { pesos } from "@/lib/calculos";
+import { WhatsFlotante } from "@/components/WhatsFlotante";
 
 export const dynamic = "force-dynamic";
 
@@ -11,7 +12,7 @@ export default async function Catalogo() {
   const categorias = [...new Set(productos.map((p) => p.categoria))];
 
   return (
-    <main className="mx-auto max-w-5xl px-4 pb-16">
+    <main className="mx-auto max-w-5xl px-4 pb-28">
       <header className="py-8 text-center">
         <p className="text-sm font-medium text-marca-600">Compra hoy, paga en quincenas 💕</p>
         <h1 className="mt-1 text-3xl font-bold tracking-tight">{TIENDA}</h1>
@@ -50,6 +51,7 @@ export default async function Catalogo() {
       <footer className="mt-10 text-center text-xs text-gray-400">
         ¿Ya eres clienta? Usa el enlace personal que te enviamos por WhatsApp para ver tu cuenta.
       </footer>
+      <WhatsFlotante mensaje={`Hola, tengo una duda sobre el catálogo de ${TIENDA} 😊`} />
     </main>
   );
 }

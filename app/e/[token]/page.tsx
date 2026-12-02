@@ -6,6 +6,7 @@ import { TIENDA, linkWhatsApp } from "@/lib/config";
 import { SemaforoBadge } from "@/components/Semaforo";
 import { Aviso } from "@/components/Aviso";
 import { Boton } from "@/components/Boton";
+import { WhatsFlotante } from "@/components/WhatsFlotante";
 import { cobrar, entregar } from "./acciones";
 
 export const dynamic = "force-dynamic";
@@ -50,7 +51,7 @@ export default async function PanelEmbajadora({
   const comision = (confirmadoMes * Number(emb.comision_pct)) / 100;
 
   return (
-    <main className="mx-auto max-w-3xl px-4 pb-16">
+    <main className="mx-auto max-w-3xl px-4 pb-28">
       <header className="py-5">
         <p className="text-sm font-semibold text-marca-700">{TIENDA} · Embajadora</p>
         <h1 className="mt-1 text-2xl font-bold">Hola, {emb.nombre.split(" ")[0]} 👋</h1>
@@ -143,6 +144,7 @@ export default async function PanelEmbajadora({
           ))}
         </div>
       </section>
+      <WhatsFlotante mensaje={`Hola Fer, soy ${emb.nombre} (embajadora).`} />
     </main>
   );
 }

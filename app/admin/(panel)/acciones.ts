@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/admin";
 import { registrarAbono, despuesDeAbono } from "@/lib/operaciones";
 import { enviarUnaVez, plantillas } from "@/lib/whatsapp";
+import { db } from "@/lib/supabase";
 
 const txt = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 const num = (f: FormData, k: string) => Number(f.get(k));
@@ -178,6 +179,20 @@ export async function rechazarAbono(abonoId: string) {
 }
 
 // ---------------- Productos ----------------
+const BUCKET = "fersi-productos";
+
+/** Sube la foto (JPEG en base64, ya reducida en el celular) a Supabase Storage y regresa su URL pública. */
+async function subirFoto(dataUrl: string) {
+  const m = /^data:image\/jpeg;base64,(.+)$/.exec(dataUrl);
+  if (!m) throw new Error("Formato de foto no válido");
+  const bytes = Buffer.from(m[1], "base64");
+  if (bytes.length > 3_000_000) throw new Error("La foto es muy pesada");
+  const ruta = `productos/${crypto.randomUUID()}.jpg`;
+  const sb = db(); // ya se validó que es administradora
+  const { error } = await sb.storage.from(BUCKET).upload(ruta, bytes, { contentType: "image/jpeg", cacheControl: "31536000" });
+  if (error) throw new Error("No se pudo subir la foto: " + error.message);
+  return sb.storage.from(BUCKET).getPublicUrl(ruta).data.publicUrl;
+}
 export async function guardarProducto(form: FormData) {
   const sb = await requireAdmin();
   const id = txt(form, "id");
@@ -189,12 +204,15 @@ export async function guardarProducto(form: FormData) {
     precio_contado: num(form, "precio_contado"),
     precio_abonos: num(form, "precio_abonos"),
     num_pagos: num(form, "num_pagos") || 4,
-    imagen_url: txt(form, "imagen_url") || null,
+    imagen_url: (txt(form, "imagen_actual") || null) as string | null,
     stock: stock === "" ? null : Number(stock),
     activo: form.get("activo") === "on",
   };
   await intentar("/admin/productos", id ? "Producto actualizado" : "Producto agregado", async () => {
     if (!datos.nombre || !(datos.precio_abonos > 0) || !(datos.precio_contado > 0)) throw new Error("Nombre y precios son obligatorios");
+    if (form.get("imagen_quitar") === "1") datos.imagen_url = null;
+    const foto = txt(form, "imagen_data");
+    if (foto) datos.imagen_url = await subirFoto(foto);
     chk(id ? await sb.from("fersi_productos").update(datos).eq("id", id) : await sb.from("fersi_productos").insert(datos));
   });
 }

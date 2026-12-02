@@ -8,6 +8,7 @@ import { SemaforoBadge } from "@/components/Semaforo";
 import { Aviso } from "@/components/Aviso";
 import { Boton } from "@/components/Boton";
 import { CopiarClabe } from "@/components/CopiarClabe";
+import { WhatsFlotante } from "@/components/WhatsFlotante";
 import { apartar } from "./acciones";
 
 export const dynamic = "force-dynamic";
@@ -49,7 +50,7 @@ export default async function MiCuenta({
   const nombre = c.nombre.split(" ")[0];
 
   return (
-    <main className="mx-auto max-w-3xl px-4 pb-16">
+    <main className="mx-auto max-w-3xl px-4 pb-28">
       <header className="flex items-center justify-between py-5">
         <p className="text-sm font-semibold text-marca-700">{TIENDA}</p>
         <SemaforoBadge s={c.semaforo} />
@@ -199,6 +200,7 @@ export default async function MiCuenta({
           Has liquidado {liquidadas.length} {liquidadas.length === 1 ? "compra" : "compras"}. ¡Gracias por tu puntualidad! ✨
         </p>
       )}
+      <WhatsFlotante mensaje={`Hola Fer, soy ${c.nombre}. Tengo una duda 😊`} />
     </main>
   );
 }
