@@ -12,14 +12,17 @@ export default async function Catalogo() {
   const categorias = [...new Set(productos.map((p) => p.categoria))];
 
   return (
-    <main className="mx-auto max-w-5xl px-4 pb-28">
-      <header className="py-8 text-center">
-        <p className="text-sm font-medium text-marca-600">Compra hoy, paga en quincenas 💕</p>
-        <h1 className="mt-1 text-3xl font-bold tracking-tight">{TIENDA}</h1>
-        <p className="mx-auto mt-2 max-w-md text-sm text-gray-600">
-          Cosméticos, perfumes, hogar y electrónica. Te lo entregamos en tu oficina y lo pagas en 2, 4 o más quincenas.
-        </p>
-      </header>
+    <>
+    <header className="bg-marca-600 px-4 pb-8 pt-6 text-center text-white">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/logo-blanco.png" alt={TIENDA} className="mx-auto h-36 w-auto sm:h-44" />
+      <h1 className="sr-only">{TIENDA}</h1>
+      <p className="mt-4 text-sm font-semibold uppercase tracking-widest text-marca-100">Compra hoy, paga en quincenas</p>
+      <p className="mx-auto mt-2 max-w-md text-sm text-white/90">
+        Cosméticos, perfumes, hogar y electrónica. Te lo entregamos en tu oficina y lo pagas en 2, 4 o más quincenas.
+      </p>
+    </header>
+    <main className="mx-auto max-w-5xl px-4 pb-28 pt-8">
 
       {categorias.map((cat) => (
         <section key={cat} className="mb-8">
@@ -53,5 +56,6 @@ export default async function Catalogo() {
       </footer>
       <WhatsFlotante mensaje={`Hola, tengo una duda sobre el catálogo de ${TIENDA} 😊`} />
     </main>
+    </>
   );
 }

@@ -5,7 +5,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        marca: { 50: "#fdf2f8", 100: "#fce7f3", 500: "#db2777", 600: "#be185d", 700: "#9d174d" },
+        marca: { 50: "#effcfc", 100: "#d3f4f5", 200: "#a8e7ea", 500: "#14a3aa", 600: "#099299", 700: "#07757b", 800: "#065d62" },
       },
     },
   },

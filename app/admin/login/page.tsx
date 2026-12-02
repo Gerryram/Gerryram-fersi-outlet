@@ -19,7 +19,9 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
   const { error } = await searchParams;
   return (
     <main className="mx-auto flex min-h-screen max-w-sm flex-col justify-center px-4">
-      <h1 className="text-center text-2xl font-bold">{TIENDA}</h1>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/logo-teal.png" alt={TIENDA} className="mx-auto h-32 w-auto" />
+      <h1 className="sr-only">{TIENDA}</h1>
       <p className="mb-6 text-center text-sm text-gray-500">Panel de administración</p>
       <Aviso error={error} />
       <form action={entrar} className="tarjeta space-y-3 p-5">

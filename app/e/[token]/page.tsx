@@ -53,7 +53,11 @@ export default async function PanelEmbajadora({
   return (
     <main className="mx-auto max-w-3xl px-4 pb-28">
       <header className="py-5">
-        <p className="text-sm font-semibold text-marca-700">{TIENDA} · Embajadora</p>
+        <div className="flex items-center gap-3">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo-teal.png" alt={TIENDA} className="h-14 w-auto" />
+          <span className="rounded-full bg-marca-50 px-2.5 py-1 text-xs font-semibold text-marca-700">Embajadora</span>
+        </div>
         <h1 className="mt-1 text-2xl font-bold">Hola, {emb.nombre.split(" ")[0]} 👋</h1>
         <p className="text-sm text-gray-500">Quincena del {fechaCorta(corte)}</p>
       </header>

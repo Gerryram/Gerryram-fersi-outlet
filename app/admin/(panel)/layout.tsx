@@ -27,7 +27,10 @@ export default async function PanelLayout({ children }: { children: React.ReactN
     <div className="min-h-screen">
       <nav className="sticky top-0 z-10 border-b border-gray-100 bg-white/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center gap-1 overflow-x-auto px-4 py-2">
-          <span className="mr-3 whitespace-nowrap text-sm font-bold text-marca-700">{TIENDA}</span>
+          <Link href="/admin" className="mr-3 shrink-0">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo-teal.png" alt={TIENDA} className="h-10 w-auto" />
+          </Link>
           {links.map(([href, t]) => (
             <Link key={href} href={href} className="whitespace-nowrap rounded-lg px-3 py-1.5 text-sm text-gray-700 hover:bg-marca-50">
               {t}

@@ -52,7 +52,8 @@ export default async function MiCuenta({
   return (
     <main className="mx-auto max-w-3xl px-4 pb-28">
       <header className="flex items-center justify-between py-5">
-        <p className="text-sm font-semibold text-marca-700">{TIENDA}</p>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/logo-teal.png" alt={TIENDA} className="h-14 w-auto" />
         <SemaforoBadge s={c.semaforo} />
       </header>
 
@@ -163,7 +164,7 @@ export default async function MiCuenta({
             </form>
           </div>
         ) : (
-          <div className="rounded-2xl bg-gradient-to-br from-marca-600 to-rose-500 p-4 text-white shadow-sm">
+          <div className="rounded-2xl bg-gradient-to-br from-marca-600 to-marca-500 p-4 text-white shadow-sm">
             <p className="font-semibold">✨ ¿Quieres enterarte primero de lo nuevo?</p>
             <p className="mt-1 text-sm text-white/90">
               Te mandamos un WhatsApp con foto y precio cada vez que llegue un producto. Lo puedes desactivar cuando quieras.

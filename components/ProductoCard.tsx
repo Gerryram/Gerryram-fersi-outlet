@@ -9,7 +9,7 @@ export function ProductoCard({ p, children }: { p: Producto; children?: React.Re
   const pago = Number(p.precio_abonos) / p.num_pagos;
   return (
     <div className="tarjeta flex flex-col overflow-hidden">
-      <div className="relative aspect-square bg-gradient-to-br from-marca-100 to-rose-50">
+      <div className="relative aspect-square bg-gradient-to-br from-marca-100 to-marca-50">
         {p.imagen_url ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={p.imagen_url} alt={p.nombre} className="h-full w-full object-cover" loading="lazy" />
