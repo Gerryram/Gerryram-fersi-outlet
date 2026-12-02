@@ -30,3 +30,10 @@ export async function dbSesion() {
     },
   });
 }
+
+/** Cliente público (anon): solo puede leer lo que RLS permite, p. ej. productos activos. */
+export function dbPublico() {
+  return createClient(URL(), process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+}

@@ -1,4 +1,4 @@
-import { db } from "@/lib/supabase";
+import { dbPublico } from "@/lib/supabase";
 import { productosActivos } from "@/lib/datos";
 import { ProductoCard } from "@/components/ProductoCard";
 import { TIENDA, WHATSAPP_TIENDA, linkWhatsApp } from "@/lib/config";
@@ -7,7 +7,7 @@ import { pesos } from "@/lib/calculos";
 export const dynamic = "force-dynamic";
 
 export default async function Catalogo() {
-  const productos = await productosActivos(db());
+  const productos = await productosActivos(dbPublico());
   const categorias = [...new Set(productos.map((p) => p.categoria))];
 
   return (
