@@ -37,9 +37,9 @@ export default async function MiCuenta({
   const activas = c.ventas.filter((v) => v.estado === "activa");
   const apartados = c.ventas.filter((v) => v.estado === "apartado");
   const liquidadas = c.ventas.filter((v) => v.estado === "liquidada");
+  // Siguiente quincena por venir (lo atrasado se muestra aparte en el aviso)
   const proximas = activas
-    .map((v) => v.calc.proxima)
-    .filter((x): x is NonNullable<typeof x> => !!x)
+    .flatMap((v) => v.calc.cuotas.filter((q) => q.faltante > 0 && q.estado !== "vencida"))
     .sort((a, b) => a.fecha_vence.localeCompare(b.fecha_vence));
   const proximaFecha = proximas[0]?.fecha_vence;
   const proximoMonto = proximas.filter((p) => p.fecha_vence === proximaFecha).reduce((s, p) => s + p.faltante, 0);
