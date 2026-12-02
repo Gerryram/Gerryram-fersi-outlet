@@ -1,0 +1,14 @@
+import Link from "next/link";
+
+export default function NoEncontrado() {
+  return (
+    <main className="mx-auto flex min-h-screen max-w-sm flex-col items-center justify-center px-4 text-center">
+      <p className="text-5xl">🔍</p>
+      <h1 className="mt-3 text-xl font-bold">Enlace no válido</h1>
+      <p className="mt-1 text-sm text-gray-500">Revisa que copiaste completo el enlace que te mandamos por WhatsApp.</p>
+      <Link href="/" className="btn-primario mt-6">
+        Ver catálogo
+      </Link>
+    </main>
+  );
+}

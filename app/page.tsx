@@ -1,0 +1,55 @@
+import { db } from "@/lib/supabase";
+import { productosActivos } from "@/lib/datos";
+import { ProductoCard } from "@/components/ProductoCard";
+import { TIENDA, WHATSAPP_TIENDA, linkWhatsApp } from "@/lib/config";
+import { pesos } from "@/lib/calculos";
+
+export const dynamic = "force-dynamic";
+
+export default async function Catalogo() {
+  const productos = await productosActivos(db());
+  const categorias = [...new Set(productos.map((p) => p.categoria))];
+
+  return (
+    <main className="mx-auto max-w-5xl px-4 pb-16">
+      <header className="py-8 text-center">
+        <p className="text-sm font-medium text-marca-600">Compra hoy, paga en quincenas 💕</p>
+        <h1 className="mt-1 text-3xl font-bold tracking-tight">{TIENDA}</h1>
+        <p className="mx-auto mt-2 max-w-md text-sm text-gray-600">
+          Cosméticos, perfumes, hogar y electrónica. Te lo entregamos en tu oficina y lo pagas en 2, 4 o más quincenas.
+        </p>
+      </header>
+
+      {categorias.map((cat) => (
+        <section key={cat} className="mb-8">
+          <h2 className="mb-3 text-lg font-semibold">{cat}</h2>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+            {productos
+              .filter((p) => p.categoria === cat)
+              .map((p) => (
+                <ProductoCard key={p.id} p={p}>
+                  {WHATSAPP_TIENDA && (
+                    <a
+                      className="btn-whats w-full"
+                      href={linkWhatsApp(
+                        WHATSAPP_TIENDA,
+                        `Hola, me interesa: ${p.nombre} (${p.num_pagos} pagos de ${pesos(Number(p.precio_abonos) / p.num_pagos)})`,
+                      )}
+                    >
+                      Lo quiero
+                    </a>
+                  )}
+                </ProductoCard>
+              ))}
+          </div>
+        </section>
+      ))}
+
+      {productos.length === 0 && <p className="text-center text-gray-500">Pronto tendremos productos nuevos ✨</p>}
+
+      <footer className="mt-10 text-center text-xs text-gray-400">
+        ¿Ya eres clienta? Usa el enlace personal que te enviamos por WhatsApp para ver tu cuenta.
+      </footer>
+    </main>
+  );
+}
