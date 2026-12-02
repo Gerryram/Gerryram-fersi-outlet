@@ -9,7 +9,7 @@ import { Aviso } from "@/components/Aviso";
 import { Boton } from "@/components/Boton";
 import { CopiarClabe } from "@/components/CopiarClabe";
 import { WhatsFlotante } from "@/components/WhatsFlotante";
-import { apartar } from "./acciones";
+import { apartar, cambiarAvisos } from "./acciones";
 
 export const dynamic = "force-dynamic";
 export const metadata = { robots: { index: false } };
@@ -149,6 +149,31 @@ export default async function MiCuenta({
           {process.env.DATOS_PAGO && <p className="mt-2 whitespace-pre-line text-sm text-gray-600">{process.env.DATOS_PAGO}</p>}
         </section>
       )}
+
+      <section id="avisos" className="mt-8 scroll-mt-4">
+        {c.avisos_whatsapp ? (
+          <div className="tarjeta flex items-center gap-3 p-4">
+            <span className="text-2xl">🔔</span>
+            <div className="flex-1">
+              <p className="text-sm font-semibold">Recibes avisos de productos nuevos</p>
+              <p className="text-xs text-gray-500">Te escribimos por WhatsApp cuando llega algo nuevo.</p>
+            </div>
+            <form action={cambiarAvisos.bind(null, token, false)}>
+              <Boton className="text-xs font-medium text-gray-500 underline">Desactivar</Boton>
+            </form>
+          </div>
+        ) : (
+          <div className="rounded-2xl bg-gradient-to-br from-marca-600 to-rose-500 p-4 text-white shadow-sm">
+            <p className="font-semibold">✨ ¿Quieres enterarte primero de lo nuevo?</p>
+            <p className="mt-1 text-sm text-white/90">
+              Te mandamos un WhatsApp con foto y precio cada vez que llegue un producto. Lo puedes desactivar cuando quieras.
+            </p>
+            <form action={cambiarAvisos.bind(null, token, true)} className="mt-3">
+              <Boton className="btn w-full bg-white text-marca-700 hover:bg-marca-50">Sí, avísame por WhatsApp</Boton>
+            </form>
+          </div>
+        )}
+      </section>
 
       <section id="catalogo" className="mt-10">
         <h2 className="text-lg font-semibold">Catálogo</h2>

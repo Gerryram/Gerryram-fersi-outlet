@@ -4,9 +4,11 @@ import { pesos } from "@/lib/calculos";
 import { Aviso } from "@/components/Aviso";
 import { Boton } from "@/components/Boton";
 import { FotoProducto } from "@/components/FotoProducto";
-import { guardarProducto } from "../acciones";
+import { guardarProducto, anunciarPendientes } from "../acciones";
 
-function Formulario({ p }: { p?: Producto }) {
+export const maxDuration = 60; // los avisos masivos pueden tardar unos segundos
+
+function Formulario({ p, suscritas }: { p?: Producto; suscritas: number }) {
   return (
     <form action={guardarProducto} className="grid grid-cols-2 gap-3 sm:grid-cols-4">
       {p && <input type="hidden" name="id" value={p.id} />}
@@ -44,6 +46,12 @@ function Formulario({ p }: { p?: Producto }) {
       <label className="col-span-2 flex items-center gap-2 text-sm">
         <input type="checkbox" name="activo" defaultChecked={p ? p.activo : true} /> Visible en el catálogo
       </label>
+      {(!p || !p.anunciado_at) && (
+        <label className="col-span-2 flex items-center gap-2 rounded-xl bg-emerald-50 px-3 py-2 text-sm text-emerald-900 sm:col-span-4">
+          <input type="checkbox" name="avisar" defaultChecked={!p} />
+          Avisar por WhatsApp a las {suscritas} clientas suscritas
+        </label>
+      )}
       <div className="col-span-2 flex justify-end">
         <Boton>{p ? "Guardar cambios" : "Agregar producto"}</Boton>
       </div>
@@ -54,8 +62,13 @@ function Formulario({ p }: { p?: Producto }) {
 export default async function Productos({ searchParams }: { searchParams: Promise<{ ok?: string; error?: string }> }) {
   const { ok, error } = await searchParams;
   const sb = await requireAdmin();
-  const { data } = await sb.from("fersi_productos").select("*").order("categoria").order("nombre");
+  const [{ data }, { count }] = await Promise.all([
+    sb.from("fersi_productos").select("*").order("categoria").order("nombre"),
+    sb.from("fersi_clientas").select("id", { count: "exact", head: true }).eq("activo", true).eq("avisos_whatsapp", true),
+  ]);
   const productos = (data ?? []) as Producto[];
+  const suscritas = count ?? 0;
+  const sinAnunciar = productos.filter((p) => p.activo && !p.anunciado_at);
   const categorias = [...new Set(productos.map((p) => p.categoria))];
 
   return (
@@ -68,9 +81,26 @@ export default async function Productos({ searchParams }: { searchParams: Promis
         ))}
       </datalist>
 
+      <p className="mb-4 text-sm text-gray-600">
+        🔔 <b>{suscritas}</b> clientas aceptaron recibir avisos de productos nuevos por WhatsApp.
+      </p>
+
+      {sinAnunciar.length > 0 && (
+        <section className="mb-4 flex flex-wrap items-center gap-3 rounded-2xl bg-amber-50 p-4 ring-1 ring-amber-200">
+          <p className="flex-1 text-sm text-amber-900">
+            {sinAnunciar.length} producto(s) sin anunciar: {sinAnunciar.map((p) => p.nombre).join(", ")}
+          </p>
+          <form action={anunciarPendientes}>
+            <Boton className="btn-whats" confirmar={`¿Avisar a ${suscritas} clientas en un solo mensaje?`}>
+              Avisar novedades
+            </Boton>
+          </form>
+        </section>
+      )}
+
       <section className="tarjeta p-4">
         <h2 className="mb-3 font-semibold">Nuevo producto</h2>
-        <Formulario />
+        <Formulario suscritas={suscritas} />
       </section>
 
       <section className="mt-6 space-y-2">
@@ -87,9 +117,12 @@ export default async function Productos({ searchParams }: { searchParams: Promis
                 </span>
                 <span className="text-xs text-emerald-700">+{pesos(margen)} vs contado</span>
                 <span className="text-xs text-gray-500">{p.stock === null ? "sobre pedido" : `${p.stock} en existencia`}</span>
+                <span className={`text-xs ${p.anunciado_at ? "text-gray-400" : "text-amber-700"}`}>
+                  {p.anunciado_at ? "🔔 anunciado" : "sin anunciar"}
+                </span>
               </summary>
               <div className="border-t border-gray-100 p-4">
-                <Formulario p={p} />
+                <Formulario p={p} suscritas={suscritas} />
               </div>
             </details>
           );

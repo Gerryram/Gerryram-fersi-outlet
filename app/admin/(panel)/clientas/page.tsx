@@ -55,6 +55,7 @@ export default async function Clientas({
               <th className="text-right">Debe</th>
               <th className="text-right">Límite</th>
               <th className="text-right">Disponible</th>
+              <th title="Aceptó avisos de productos nuevos">🔔</th>
             </tr>
           </thead>
           <tbody>
@@ -73,6 +74,7 @@ export default async function Clientas({
                 <td className="text-right font-semibold">{pesos(c.saldo)}</td>
                 <td className="text-right text-gray-500">{pesos(c.limite_credito)}</td>
                 <td className="text-right">{pesos(c.disponible)}</td>
+                <td>{c.avisos_whatsapp ? "✓" : ""}</td>
               </tr>
             ))}
           </tbody>

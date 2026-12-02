@@ -35,3 +35,23 @@ export async function apartar(token: string, productoId: string) {
   }
   volver("ok=" + encodeURIComponent(`¡Listo! Apartaste ${p.nombre}. Te avisamos cuando esté confirmado 💕`));
 }
+
+/** La clienta da (o retira) su permiso para recibir avisos de productos nuevos por WhatsApp. */
+export async function cambiarAvisos(token: string, activar: boolean) {
+  const sb = db();
+  const clienta = await clientaPorToken(sb, token);
+  if (!clienta) redirect("/");
+  await sb
+    .from("fersi_clientas")
+    .update(
+      activar
+        ? { avisos_whatsapp: true, avisos_aceptado_at: new Date().toISOString(), avisos_baja_at: null }
+        : { avisos_whatsapp: false, avisos_baja_at: new Date().toISOString() },
+    )
+    .eq("id", clienta.id);
+  redirect(
+    `/c/${token}?ok=` +
+      encodeURIComponent(activar ? "¡Listo! Te avisaremos por WhatsApp cuando lleguen productos nuevos ✨" : "Ya no recibirás avisos de productos nuevos.") +
+      "#avisos",
+  );
+}

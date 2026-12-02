@@ -19,6 +19,7 @@ export type Producto = {
   imagen_url: string | null;
   stock: number | null;
   activo: boolean;
+  anunciado_at: string | null;
 };
 
 export type Embajadora = {
@@ -63,6 +64,8 @@ export type ClientaRow = {
   token: string;
   notas: string | null;
   activo: boolean;
+  avisos_whatsapp: boolean;
+  avisos_aceptado_at: string | null;
   ventas: VentaRow[];
 };
 

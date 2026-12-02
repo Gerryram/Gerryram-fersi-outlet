@@ -209,3 +209,13 @@ grant execute on function fersi_quincena_siguiente(date) to authenticated, servi
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('fersi-productos', 'fersi-productos', true, 3000000, array['image/jpeg'])
 on conflict (id) do update set public = true, file_size_limit = 3000000, allowed_mime_types = array['image/jpeg'];
+
+-- =====================================================================
+-- Avisos de productos nuevos por WhatsApp (solo con permiso de la clienta)
+-- =====================================================================
+alter table fersi_clientas
+  add column if not exists avisos_whatsapp boolean not null default false,
+  add column if not exists avisos_aceptado_at timestamptz,
+  add column if not exists avisos_baja_at timestamptz;
+alter table fersi_productos
+  add column if not exists anunciado_at timestamptz;

@@ -5,6 +5,7 @@ import { requireAdmin } from "@/lib/admin";
 import { registrarAbono, despuesDeAbono } from "@/lib/operaciones";
 import { enviarUnaVez, plantillas } from "@/lib/whatsapp";
 import { db } from "@/lib/supabase";
+import { anunciarProductos, resumenAnuncio } from "@/lib/anuncios";
 
 const txt = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 const num = (f: FormData, k: string) => Number(f.get(k));
@@ -208,13 +209,46 @@ export async function guardarProducto(form: FormData) {
     stock: stock === "" ? null : Number(stock),
     activo: form.get("activo") === "on",
   };
-  await intentar("/admin/productos", id ? "Producto actualizado" : "Producto agregado", async () => {
+  const avisar = form.get("avisar") === "on" && datos.activo;
+  let mensaje = id ? "Producto actualizado" : "Producto agregado";
+  let error: string | undefined;
+  try {
     if (!datos.nombre || !(datos.precio_abonos > 0) || !(datos.precio_contado > 0)) throw new Error("Nombre y precios son obligatorios");
     if (form.get("imagen_quitar") === "1") datos.imagen_url = null;
     const foto = txt(form, "imagen_data");
     if (foto) datos.imagen_url = await subirFoto(foto);
-    chk(id ? await sb.from("fersi_productos").update(datos).eq("id", id) : await sb.from("fersi_productos").insert(datos));
-  });
+    let productoId = id;
+    if (id) chk(await sb.from("fersi_productos").update(datos).eq("id", id));
+    else {
+      const { data, error: e } = await sb.from("fersi_productos").insert(datos).select("id").single();
+      if (e) throw new Error(e.message);
+      productoId = data.id;
+    }
+    if (avisar) {
+      try {
+        mensaje += ". " + resumenAnuncio(await anunciarProductos(sb, [productoId]));
+      } catch (e) {
+        mensaje += ", pero no se enviaron avisos: " + (e instanceof Error ? e.message : "error");
+      }
+    }
+  } catch (e) {
+    error = e instanceof Error ? e.message : "Ocurrió un error";
+  }
+  ir("/admin/productos", error ? { error } : { ok: mensaje });
+}
+
+/** Manda un solo aviso con todos los productos activos que aún no se anuncian. */
+export async function anunciarPendientes() {
+  const sb = await requireAdmin();
+  let msg: { ok?: string; error?: string } = {};
+  try {
+    const { data } = await sb.from("fersi_productos").select("id").eq("activo", true).is("anunciado_at", null);
+    const ids = (data ?? []).map((p) => p.id as string);
+    msg = ids.length ? { ok: resumenAnuncio(await anunciarProductos(sb, ids)) } : { ok: "No hay productos pendientes de anunciar." };
+  } catch (e) {
+    msg = { error: e instanceof Error ? e.message : "No se pudieron enviar los avisos" };
+  }
+  ir("/admin/productos", msg);
 }
 
 // ---------------- Embajadoras ----------------
