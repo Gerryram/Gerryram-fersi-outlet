@@ -9,6 +9,7 @@ import { Aviso } from "@/components/Aviso";
 import { Boton } from "@/components/Boton";
 import { CopiarClabe } from "@/components/CopiarClabe";
 import { WhatsFlotante } from "@/components/WhatsFlotante";
+import { PieContacto } from "@/components/PieContacto";
 import { apartar, cambiarAvisos } from "./acciones";
 
 export const dynamic = "force-dynamic";
@@ -226,6 +227,7 @@ export default async function MiCuenta({
           Has liquidado {liquidadas.length} {liquidadas.length === 1 ? "compra" : "compras"}. ¡Gracias por tu puntualidad! ✨
         </p>
       )}
+      <PieContacto />
       <WhatsFlotante mensaje={`Hola Fer, soy ${c.nombre}. Tengo una duda 😊`} />
     </main>
   );

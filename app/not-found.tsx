@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CORREO_TIENDA } from "@/lib/config";
 
 export default function NoEncontrado() {
   return (
@@ -10,6 +11,9 @@ export default function NoEncontrado() {
       <Link href="/" className="btn-primario mt-6">
         Ver catálogo
       </Link>
+      <p className="mt-6 text-xs text-gray-500">
+        ¿Necesitas ayuda? <a className="text-marca-700 underline" href={`mailto:${CORREO_TIENDA}`}>{CORREO_TIENDA}</a>
+      </p>
     </main>
   );
 }

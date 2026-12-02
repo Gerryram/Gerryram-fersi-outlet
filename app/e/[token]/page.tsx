@@ -7,6 +7,7 @@ import { SemaforoBadge } from "@/components/Semaforo";
 import { Aviso } from "@/components/Aviso";
 import { Boton } from "@/components/Boton";
 import { WhatsFlotante } from "@/components/WhatsFlotante";
+import { PieContacto } from "@/components/PieContacto";
 import { cobrar, entregar } from "./acciones";
 
 export const dynamic = "force-dynamic";
@@ -148,6 +149,7 @@ export default async function PanelEmbajadora({
           ))}
         </div>
       </section>
+      <PieContacto />
       <WhatsFlotante mensaje={`Hola Fer, soy ${emb.nombre} (embajadora).`} />
     </main>
   );

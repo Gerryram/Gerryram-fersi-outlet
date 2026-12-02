@@ -4,6 +4,7 @@ import { ProductoCard } from "@/components/ProductoCard";
 import { TIENDA, WHATSAPP_TIENDA, linkWhatsApp } from "@/lib/config";
 import { pesos } from "@/lib/calculos";
 import { WhatsFlotante } from "@/components/WhatsFlotante";
+import { PieContacto } from "@/components/PieContacto";
 
 export const dynamic = "force-dynamic";
 
@@ -51,9 +52,10 @@ export default async function Catalogo() {
 
       {productos.length === 0 && <p className="text-center text-gray-500">Pronto tendremos productos nuevos ✨</p>}
 
-      <footer className="mt-10 text-center text-xs text-gray-400">
+      <p className="mt-10 text-center text-xs text-gray-400">
         ¿Ya eres clienta? Usa el enlace personal que te enviamos por WhatsApp para ver tu cuenta.
-      </footer>
+      </p>
+      <PieContacto />
       <WhatsFlotante mensaje={`Hola, tengo una duda sobre el catálogo de ${TIENDA} 😊`} />
     </main>
     </>
